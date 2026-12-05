@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Sofiya!! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e1612;
+      --bg-radial: #182720;
+      --card-sage: #7e9c7a;
+      --card-sage-hover: #8fae8b;
+      --card-dark-green: #2b593f;
+      --text-cream: #f7f4eb;
+      --text-deep: #152b1f;
+      --gold: #f2d08a;
+      --gold-glow: rgba(242, 208, 138, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 35%, var(--bg-radial) 0%, var(--bg-dark) 85%);
+      color: var(--text-cream);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 40px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Мерцающие золотые искорки на фоне */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      box-shadow: 0 0 8px var(--gold);
+      animation: twinkle var(--duration) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; transform: scale(0.8); }
+      50% { opacity: 0.85; transform: scale(1.25); }
+    }
+
+    /* Декоративные веточки по углам */
+    .corner-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(61, 115, 81, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .corner-glow.tl { top: -100px; left: -100px; }
+    .corner-glow.br { bottom: -100px; right: -100px; }
+
+    /* Основной контейнер сетки */
+    .board {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(115px, auto);
+      gap: 18px;
+    }
+
+    /* Плашка поздравления (как на скрине, но эстетичнее) */
+    .header-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #2f6144 0%, #224732 100%);
+      border: 1.5px solid rgba(242, 208, 138, 0.45);
+      border-radius: 16px;
+      padding: 20px 26px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 5px rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .header-card::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(242, 208, 138, 0.55);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .header-card h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text-cream);
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-card .signature {
+      font-family: 'Sacramento', cursive;
+      font-size: 1.85rem;
+      color: var(--gold);
+      align-self: flex-end;
+      margin-top: 2px;
+      margin-right: 8px;
+      line-height: 1;
+    }
+
+    /* Карточки-подарки с номерами */
+    .gift-card {
+      background: linear-gradient(145deg, #86a682 0%, #718f6d 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  background 0.28s ease,
+                  border-color 0.28s ease;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.22), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      background: linear-gradient(145deg, #95b591 0%, #7d9c79 100%);
+      border-color: var(--gold);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 18px var(--gold-glow);
+    }
+
+    .gift-card:active {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .gift-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      font-weight: 700;
+      color: var(--text-deep);
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-card:hover .gift-number {
+      transform: scale(1.1);
+    }
+
+    .gift-hint {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(21, 43, 31, 0.75);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Бейдж "открыто" */
+    .opened-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(21, 43, 31, 0.8);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.25s ease;
+    }
+
+    .gift-card.opened .opened-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .gift-card.opened {
+      border-color: rgba(242, 208, 138, 0.6);
+    }
+
+    /* Расположение карточек в стиле бенто-коллажа (как на скриншоте) */
+    .card-2 { grid-column: 3; grid-row: 1; }
+    .card-4 { grid-column: 4; grid-row: 1; }
+    .card-5 { grid-column: 1; grid-row: 2 / span 2; }
+    .card-1 { grid-column: 2; grid-row: 2 / span 2; }
+    .card-6 { grid-column: 3; grid-row: 2 / span 2; }
+    .card-3 { grid-column: 4; grid-row: 2 / span 2; }
+
+    /* Адаптив для планшетов и телефонов */
+    @media (max-width: 780px) {
+      .board {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: minmax(125px, auto);
+      }
+      .header-card { grid-column: span 2; grid-row: auto; }
+      .card-1, .card-2, .card-3, .card-4, .card-5, .card-6 {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+    }
+
+    /* Модальное окно для просмотра фото/видео */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 14, 11, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: #16241d;
+      border: 1.5px solid rgba(242, 208, 138, 0.45);
+      border-radius: 20px;
+      padding: 18px;
+      max-width: 92vw;
+      max-height: 90vh;
+      width: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      transform: scale(0.92) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(242, 208, 138, 0.3);
+      color: var(--text-cream);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(242, 208, 138, 0.22);
+      transform: rotate(90deg);
+    }
+
+    /* Контейнер медиа с поддержкой разных пропорций */
+    .media-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b120e;
+      max-width: 86vw;
+      max-height: 76vh;
+    }
+
+    .media-wrapper video,
+    .media-wrapper img {
+      display: block;
+      max-width: 86vw;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+
+    /* Подсказка для 16:4 (очень широких видео), чтобы красиво смотрелись на экране */
+    .media-wrapper.ratio-16-4 video {
+      width: min(86vw, 960px);
+      height: auto;
+    }
+
+    .media-wrapper.ratio-laptop video {
+      width: min(86vw, 900px);
+      height: auto;
+    }
+
+    .media-wrapper.ratio-square video {
+      width: min(76vh, 620px);
+      height: auto;
+    }
+
+    .media-wrapper.ratio-4-3 video,
+    .media-wrapper.ratio-4-3 img {
+      width: min(82vw, 740px);
+      height: auto;
+    }
+
+    .footer-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 22px;
+      font-size: 0.8rem;
+      color: rgba(247, 244, 235, 0.55);
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="corner-glow tl"></div>
+  <div class="corner-glow br"></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <main class="board">
+    <!-- Заголовок -->
+    <div class="header-card">
+      <h1>Happy birthday, Sofiya!!</h1>
+      <span class="signature">by Elina</span>
+    </div>
+
+    <!-- Карточки 1 - 6 -->
+    <div class="gift-card card-1" data-id="1">
+      <span class="opened-badge">opened ✓</span>
+      <span class="gift-number">1</span>
+      <span class="gift-hint">open gift ✦</span>
+    </div>
+
+    <div class="gift-card card-2" data-id="2">
+      <span class="opened-badge">opened ✓</span>
+      <span class="gift-number">2</span>
+      <span class="gift-hint">open ✦</span>
+    </div>
+
+    <div class="gift-card card-3" data-id="3">
+      <span class="opened-badge">opened ✓</span>
+      <span class="gift-number">3</span>
+      <span class="gift-hint">open gift ✦</span>
+    </div>
+
+    <div class="gift-card card-4" data-id="4">
+      <span class="opened-badge">opened ✓</span>
+      <span class="gift-number">4</span>
+      <span class="gift-hint">open ✦</span>
+    </div>
+
+    <div class="gift-card card-5" data-id="5">
+      <span class="opened-badge">opened ✓</span>
+      <span class="gift-number">5</span>
+      <span class="gift-hint">open gift ✦</span>
+    </div>
+
+    <div class="gift-card card-6" data-id="6">
+      <span class="opened-badge">opened ✓</span>
+      <span class="gift-number">6</span>
+      <span class="gift-hint">open gift ✦</span>
+    </div>
+  </main>
+
+  <p class="footer-note">tap any number in any order ✨</p>
+
+  <!-- Модальное окно -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-title" id="modalTitle">Gift #1</span>
+        <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="media-wrapper" id="mediaWrapper"></div>
+    </div>
+  </div>
+
+  <script>
+    // Настройка твоих 6 файлов и их пропорций
+    const gifts = {
+      1: { type: 'video', src: '1.mp4', ratioClass: 'ratio-square', title: 'Surprise #1' },
+      2: { type: 'video', src: '2.mp4', ratioClass: 'ratio-16-4',   title: 'Surprise #2' },
+      3: { type: 'video', src: '3.mp4', ratioClass: 'ratio-laptop', title: 'Surprise #3' },
+      4: { type: 'video', src: '4.mp4', ratioClass: 'ratio-16-4',   title: 'Surprise #4' },
+      5: { type: 'video', src: '5.mp4', ratioClass: 'ratio-4-3',    title: 'Surprise #5' },
+      6: { type: 'image', src: '6.jpg', ratioClass: 'ratio-4-3',    title: 'Surprise #6' }
+    };
+
+    // Генерация золотых искорок на фоне
+    const sparklesContainer = document.getElementById('sparkles');
+    for (let i = 0; i < 45; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      const size = Math.random() * 3.5 + 1.5;
+      s.style.width = `${size}px`;
+      s.style.height = `${size}px`;
+      s.style.left = `${Math.random() * 100}%`;
+      s.style.top = `${Math.random() * 100}%`;
+      s.style.setProperty('--duration', `${Math.random() * 3 + 2.5}s`);
+      s.style.setProperty('--delay', `${Math.random() * 4}s`);
+      sparklesContainer.appendChild(s);
+    }
+
+    // Восстановление уже открытых карточек
+    const openedSet = new Set(JSON.parse(localStorage.getItem('sofiya_opened_gifts') || '[]'));
+    document.querySelectorAll('.gift-card').forEach(card => {
+      const id = card.dataset.id;
+      if (openedSet.has(id)) {
+        card.classList.add('opened');
+      }
+      card.addEventListener('click', () => openGift(id, card));
+    });
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const mediaWrapper = document.getElementById('mediaWrapper');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function openGift(id, cardElement) {
+      const gift = gifts[id];
+      if (!gift) return;
+
+      // Отмечаем карточку как открытую
+      cardElement.classList.add('opened');
+      openedSet.add(id);
+      localStorage.setItem('sofiya_opened_gifts', JSON.stringify([...openedSet]));
+
+      modalTitle.textContent = gift.title;
+      mediaWrapper.className = `media-wrapper ${gift.ratioClass}`;
+      mediaWrapper.innerHTML = '';
+
+      if (gift.type === 'video') {
+        const video = document.createElement('video');
+        video.src = gift.src;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        mediaWrapper.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+        img.src = gift.src;
+        img.alt = gift.title;
+        mediaWrapper.appendChild(img);
+      }
+
+      modalOverlay.classList.add('active');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      // Останавливаем видео при закрытии окна
+      const activeVideo = mediaWrapper.querySelector('video');
+      if (activeVideo) {
+        activeVideo.pause();
+        activeVideo.src = '';
+      }
+      mediaWrapper.innerHTML = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
